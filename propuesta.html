@@ -445,7 +445,7 @@ img { display: block; max-width: 100%; }
 .incp ul { list-style: none; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px 28px; }
 .incp li { display: flex; align-items: center; gap: 8px; font-size: 15px; }
 .incp li svg { width: 12px; height: 12px; flex: none; }
-.conds { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid var(--lw); }
+.conds { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid var(--lw); }
 .conds b { display: block; font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: -.02em; margin-top: 8px; }
 .conds p { color: var(--g4); margin-top: 6px; font-size: 14px; }
 
@@ -520,7 +520,7 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
   .incp ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
   .incp li { font-size: 13px; align-items: flex-start; }
   .incp li svg { margin-top: 4px; }
-  .conds { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .conds { grid-template-columns: 1fr; gap: 16px; }
   .end .row2 { flex-direction: column; align-items: stretch; gap: 20px; }
   .mbar { display: flex; align-items: center; gap: 14px; }
   .mbar .mp { display: block; flex: none; }
@@ -719,7 +719,7 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
 
     /* portada */
     h += '<section class="hero dark">' + (C && C.foto ? '<div class="hfoto"><img src="' + B + C.foto + '" alt=""></div>' : '') + '<div class="wrap">' +
-      '<div class="meta mono"><span>propuesta <b>web</b></span><span>emitida <b>' + fechaCorta(base) + '</b></span><span>válida hasta <b>' + fechaCorta(hasta) + '</b></span>' + (ig ? '<span>' + esc(ig) + '</span>' : '') + '</div>' +
+      '<div class="meta mono"><span>propuesta <b>web</b></span><span>emitida <b>' + fechaCorta(base) + '</b></span>' + (ig ? '<span>' + esc(ig) + '</span>' : '') + '</div>' +
       '<h1><span class="l1">' + letras('La web de', 0.1) + '</span>' +
         (C && C.logo ? '<img class="wm" src="' + B + C.logo + '" alt="' + esc(nombre) + '">' : letras(nombre + '.', 0.35)) + '</h1>' +
       (C && C.rubro ? '<p class="mono rub">' + esc(C.rubro.toLowerCase()) + '</p>' : '') +
@@ -895,8 +895,7 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
       '<div class="conds rv">' +
         '<div><span class="mono">soporte</span><b>30 días</b><p>Ajustes y consultas una vez publicada la web.</p></div>' +
         '<div><span class="mono">plazo</span><b>' + (d.pl ? esc(d.pl) : 'A definir') + '</b><p>' + (d.pl ? 'Desde el pago del anticipo y con tu material listo.' : 'Lo cerramos juntos al confirmar, según el material que tengas.') + '</p></div>' +
-        '<div><span class="mono">dominio</span><b>1.er año incluido</b><p>Después, la renovación anual queda a tu cargo.</p></div>' +
-        '<div><span class="mono">validez</span><b>Hasta el ' + fechaLarga(hasta) + '</b><p>Pasada esa fecha, revisamos el precio.</p></div></div>' +
+        '<div><span class="mono">dominio</span><b>1.er año incluido</b><p>Después, la renovación anual queda a tu cargo.</p></div></div>' +
       tabla +
       (d.nt ? '<div class="nota rv"><span class="mono">una nota para vos</span>' + esc(d.nt) + '</div>' : '') +
       '</div></section>';
@@ -913,7 +912,7 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
     /* cierre */
     h += '<section class="end dark"><div class="wrap"><div><h2 class="rv">¿Arrancamos<span>?</span></h2>' +
       '<div class="row2 rv"><a class="btn xl wa" href="' + esc(wa) + '">' + ICONO_WA + 'Avanzar por WhatsApp</a>' +
-        '<div><p>Te responde la persona que va a hacer tu web. Propuesta válida hasta el ' + fechaLarga(hasta) + '.</p>' +
+        '<div><p>Te responde la persona que va a hacer tu web.</p>' +
         '<a class="lnk" href="#avanzar" data-av>¿Ya decidiste? Ver datos para pagar el anticipo ' + FLECHA + '</a></div></div></div>' +
       '<div class="foot2 mono"><span>zek webs · ' + new Date().getFullYear() + '</span><nav><a href="https://zekwebs.site" target="_blank" rel="noopener">zekwebs.site</a><a href="https://instagram.com/zek.webs" target="_blank" rel="noopener">@zek.webs</a><a href="https://wa.me/' + WA + '">+54 9 221 671-5279</a></nav></div></div></section>';
 
