@@ -38,6 +38,7 @@ summary { cursor: pointer; font-weight: 600; font-size: 15px; }
 .go:disabled { background: var(--g3); cursor: wait; }
 .st { margin-top: 20px; font: 13px var(--mono); color: var(--g4); min-height: 1.5em; }
 .st.err { color: #B00020; }
+.st .sinf { display: block; margin-top: 12px; font: 600 14px var(--body, system-ui); background: #000; color: #fff; border: 0; border-radius: 40px; padding: 12px 22px; cursor: pointer; }
 .res { display: none; margin-top: 24px; padding: 20px; border: 1px solid var(--k); border-radius: 8px; }
 .res.on { display: block; }
 .res b { font-family: 'Sora', sans-serif; font-size: 20px; letter-spacing: -.02em; }
@@ -157,17 +158,25 @@ summary { cursor: pointer; font-weight: 600; font-size: 15px; }
     if (!ig) { estado('Falta el Instagram del cliente.', true); $('ig').focus(); return; }
     if (!$('clave').value) { estado('Falta la clave.', true); $('clave').focus(); return; }
     try { localStorage.setItem(LS, $('clave').value); } catch (e) {}
-    var b = this; b.disabled = true;
-    estado('<span class="spin"></span>Leyendo @' + ig.replace(/[<>&]/g, '') + ' y eligiendo fotos… puede tardar hasta 2 minutos.');
-    fetch('api/armar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ig: ig, clave: $('clave').value, datos: datos() }) })
+    armar(ig, false);
+  });
+
+  function armar(ig, sinFotos) {
+    var b = $('go'); b.disabled = true;
+    estado('<span class="spin"></span>' + (sinFotos ? 'Guardando la propuesta…' : 'Leyendo @' + ig.replace(/[<>&]/g, '') + ' y eligiendo fotos… puede tardar hasta 2 minutos.'));
+    fetch('api/armar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ig: ig, clave: $('clave').value, datos: datos(), sinFotos: sinFotos }) })
       .then(function (r) { return r.json().catch(function () { return { error: 'El servidor no respondió bien (' + r.status + ')' }; }); })
       .then(function (j) {
         b.disabled = false;
-        if (!j.ok) { estado(j.error || 'No se pudo armar.', true); return; }
-        estado('Listo: ' + j.fotos + ' fotos tomadas de la cuenta y guardadas en GitHub.');
+        if (!j.ok) {
+          estado((j.error || 'No se pudo armar.') + (j.sinCredito ? ' <button type="button" class="sinf" id="sinf">Armar sin fotos</button>' : ''), true);
+          if (j.sinCredito) $('sinf').addEventListener('click', function () { armar(ig, true); });
+          return;
+        }
+        estado(sinFotos ? 'Listo: propuesta guardada en GitHub, sin fotos de Instagram.' : 'Listo: ' + j.fotos + ' fotos tomadas de la cuenta y guardadas en GitHub.');
         listo(linkCorto(j.slug), $('n').value.trim() || j.nombre);
       }, function () { b.disabled = false; estado('Sin conexión con el servidor. Probá de nuevo.', true); });
-  });
+  }
 
   $('copiar').addEventListener('click', function () {
     var b = this, u = $('ru').textContent;

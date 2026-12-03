@@ -10,6 +10,7 @@ async function apify(input) {
   const r = await fetch(APIFY + '?timeout=240&token=' + process.env.APIFY_TOKEN, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input)
   });
+  if (r.status === 402 || r.status === 403) { const e = new Error('Se terminó el crédito de Apify (la lectura de Instagram). Podés armarla sin fotos o esperar a que se renueve.'); e.sinCredito = true; throw e; }
   if (!r.ok) throw new Error('Apify respondió ' + r.status);
   return r.json();
 }
@@ -73,6 +74,13 @@ module.exports = async (req, res) => {
     if (!/^[a-z0-9._]{1,30}$/.test(ig)) return res.status(400).json({ error: 'Ese @ no parece válido' });
     const slug = ig.replace(/[._]+/g, '-').replace(/^-+|-+$/g, '');
 
+    /* sin lectura de Instagram (Apify sin crédito o caído): ficha solo con los datos de la propuesta */
+    if (body.sinFotos) {
+      const datos = Object.assign({ n: ig }, datosPropuesta(body.datos), { ig: ig });
+      await commitear([{ path: 'propuestas/' + slug + '/ficha.json', buf: Buffer.from(JSON.stringify({ base: '', datos: datos }, null, 2)) }], 'Propuesta para @' + ig + ' (sin fotos)');
+      return res.status(200).json({ ok: true, slug: slug, nombre: datos.n, fotos: 0 });
+    }
+
     const url = 'https://www.instagram.com/' + ig + '/';
     const [perfiles, posts] = await Promise.all([
       apify({ directUrls: [url], resultsType: 'details', resultsLimit: 1 }),
@@ -132,6 +140,7 @@ module.exports = async (req, res) => {
     await commitear(archivos.map(a => ({ path: a.path, buf: a.buf })), 'Propuesta para @' + ig);
     res.status(200).json({ ok: true, slug: slug, nombre: datos.n, fotos: fotos.length });
   } catch (e) {
+    if (e && e.sinCredito) return res.status(503).json({ error: e.message, sinCredito: true });
     res.status(500).json({ error: 'No se pudo armar: ' + (e && e.message ? e.message : 'error') });
   }
 };
