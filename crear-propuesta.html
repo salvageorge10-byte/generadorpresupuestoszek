@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Armar propuesta · ZEK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Sora'; font-weight: 400 700; src: url('assets/fonts/sora-latin-var.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 700; src: url('assets/fonts/inter-latin-var.woff2') format('woff2'); }
+:root { --k:#000; --w:#fff; --g1:#F2F2F2; --g3:#8C8C8C; --g4:#5E5E5E; --lw:#E3E3E3; --mono:'Martian Mono', ui-monospace, monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--k); background: var(--w); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.top { background: var(--k); color: var(--w); padding: 18px 20px; }
+.top div { max-width: 600px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.top img { height: 20px; }
+.top span { font: 12px var(--mono); color: var(--g3); }
+main { max-width: 600px; margin: 0 auto; padding: 40px 20px 80px; }
+h1 { font-family: 'Sora', sans-serif; font-weight: 600; font-size: clamp(30px, 6vw, 40px); letter-spacing: -.035em; line-height: 1.05; }
+.sub { color: var(--g4); margin: 10px 0 32px; max-width: 46ch; }
+label { display: block; font: 12px var(--mono); color: var(--g4); margin: 20px 0 6px; }
+input, select, textarea { width: 100%; min-height: 50px; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--k); background: var(--w); border: 1px solid #9A9A9A; border-radius: 6px; }
+input:focus, select:focus, textarea:focus { border-color: var(--k); outline: 2px solid var(--k); outline-offset: 0; }
+textarea { min-height: 84px; resize: vertical; }
+.ig { position: relative; }
+.ig input { padding-left: 34px; font-size: 20px; font-weight: 600; min-height: 60px; }
+.ig::before { content: '@'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 600; color: var(--g3); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chk { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 15px; cursor: pointer; }
+.chk input { width: 20px; min-height: 20px; height: 20px; accent-color: #000; }
+details { margin-top: 28px; border-top: 1px solid var(--lw); padding-top: 16px; }
+summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.go { width: 100%; min-height: 60px; margin-top: 32px; font: inherit; font-weight: 600; font-size: 17px; border: 0; border-radius: 60px; background: var(--k); color: var(--w); cursor: pointer; }
+.go:hover { background: #262626; }
+.go:disabled { background: var(--g3); cursor: wait; }
+.st { margin-top: 20px; font: 13px var(--mono); color: var(--g4); min-height: 1.5em; }
+.st.err { color: #B00020; }
+.res { display: none; margin-top: 24px; padding: 20px; border: 1px solid var(--k); border-radius: 8px; }
+.res.on { display: block; }
+.res b { font-family: 'Sora', sans-serif; font-size: 20px; letter-spacing: -.02em; }
+.res .u { margin-top: 10px; font: 12px var(--mono); color: var(--g4); word-break: break-all; max-height: 5.2em; overflow: hidden; }
+.btns { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.btns button, .btns a { min-height: 48px; padding: 0 20px; font: inherit; font-weight: 600; border-radius: 40px; border: 1px solid var(--k); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; background: var(--w); color: var(--k); }
+.btns .p { background: var(--k); color: var(--w); }
+.spin { display: inline-block; width: 10px; height: 10px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: s .8s linear infinite; vertical-align: -1px; margin-right: 8px; }
+@keyframes s { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+</style>
+</head>
+<body>
+<div class="top"><div><img src="assets/zek-logo-white-2026.png" alt="ZEK"><span>propuestas</span></div></div>
+<main>
+  <h1>Armar propuesta</h1>
+  <p class="sub">Ponés el Instagram del cliente, el plan y el precio. Leemos la cuenta, elegimos sus mejores fotos y te devolvemos el link listo para mandar.</p>
+
+  <label for="ig">Instagram del cliente</label>
+  <div class="ig"><input id="ig" placeholder="usuario" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+
+  <div class="row">
+    <div><label for="p1">Plan</label>
+      <select id="p1"><option value="carrito">Tienda con carrito</option><option value="pasarela">Con pasarela de pagos</option><option value="landing">Landing page</option></select></div>
+    <div><label for="m1">Precio</label><input id="m1" inputmode="numeric" autocomplete="off"></div>
+  </div>
+
+  <label class="chk" id="altWrap"><input type="checkbox" id="usaAlt" checked> Mostrar también el otro plan de tienda</label>
+  <div id="altBox"><label for="m2" id="m2l">Precio del otro plan</label><input id="m2" inputmode="numeric" autocomplete="off"></div>
+
+  <label for="lp">Link de pago del anticipo (opcional)</label>
+  <input id="lp" placeholder="https://mpago.la/…" autocomplete="off">
+
+  <details>
+    <summary>Más opciones</summary>
+    <label for="n">Nombre a mostrar (si queda vacío, usa el del Instagram)</label>
+    <input id="n" autocomplete="off">
+    <div class="row">
+      <div><label for="mo">Moneda</label><select id="mo"><option>ARS</option><option>USD</option><option>EUR</option></select></div>
+      <div><label for="v">Validez (días)</label><input id="v" value="15" inputmode="numeric"></div>
+    </div>
+    <label for="pl">Plazo de entrega (opcional)</label>
+    <input id="pl" placeholder="ej. 10 días hábiles">
+    <label for="x">La idea, en una frase (opcional)</label>
+    <textarea id="x"></textarea>
+    <label for="nt">Nota para el cliente (opcional)</label>
+    <textarea id="nt"></textarea>
+    <label for="c">Ficha armada a mano en clientes/ (opcional, reemplaza la lectura del IG)</label>
+    <input id="c" placeholder="ej. bonifacio" autocomplete="off">
+  </details>
+
+  <label for="clave">Clave</label>
+  <input id="clave" type="password" autocomplete="current-password">
+
+  <button class="go" id="go" type="button">Armar propuesta</button>
+  <p class="st" id="st" role="status"></p>
+
+  <div class="res" id="res">
+    <b id="rn"></b>
+    <p class="u" id="ru"></p>
+    <div class="btns"><button class="p" id="copiar" type="button">Copiar link</button><a id="abrir" target="_blank" rel="noopener">Ver propuesta</a></div>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var LISTA = { ARS: { carrito: 240000, pasarela: 350000 } };
+  var NOMBRES = { carrito: 'Tienda con carrito', pasarela: 'Con pasarela de pagos' };
+  var $ = function (id) { return document.getElementById(id); };
+  var LS = 'zek-propuestas:clave';
+  try { $('clave').value = localStorage.getItem(LS) || ''; } catch (e) {}
+
+  function otro(id) { return id === 'carrito' ? 'pasarela' : 'carrito'; }
+  function solo(v) { return Number(String(v).replace(/\D/g, '')); }
+  function precargar() {
+    var l = LISTA[$('mo').value], p = $('p1').value;
+    $('m1').value = l && l[p] ? l[p] : '';
+    if (p !== 'landing') { $('m2').value = l ? l[otro(p)] : ''; $('m2l').textContent = 'Precio: ' + NOMBRES[otro(p)]; }
+    pintar();
+  }
+  function pintar() {
+    var land = $('p1').value === 'landing';
+    $('altWrap').style.display = land ? 'none' : '';
+    $('altBox').style.display = !land && $('usaAlt').checked ? '' : 'none';
+  }
+  function datos() {
+    var planes = [{ id: $('p1').value, m: solo($('m1').value) }];
+    if ($('p1').value !== 'landing' && $('usaAlt').checked) planes.push({ id: otro($('p1').value), m: solo($('m2').value) });
+    return {
+      n: $('n').value.trim(), ig: $('ig').value.trim().replace(/^@/, ''), mo: $('mo').value,
+      f: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10),
+      v: $('v').value || '15', pl: $('pl').value.trim(), x: $('x').value.trim(), lp: $('lp').value.trim(),
+      nt: $('nt').value.trim(), planes: planes
+    };
+  }
+  /* la ficha quedó guardada en GitHub con todos los datos: el link es corto */
+  function linkCorto(slug) { return new URL('p/' + slug, location.href).toString(); }
+  function link() {
+    var d = datos();
+    var url = new URL('propuesta.html', location.href);
+    var c = $('c').value.trim().toLowerCase(); if (c) url.search = 'c=' + encodeURIComponent(c);
+    url.hash = 'd=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(d)))));
+    return url.toString();
+  }
+  function listo(u, nombre) {
+    $('rn').textContent = 'Propuesta para ' + nombre;
+    $('ru').textContent = u; $('abrir').href = u;
+    $('res').classList.add('on');
+  }
+  function estado(t, err) { $('st').innerHTML = t; $('st').className = 'st' + (err ? ' err' : ''); }
+
+  $('go').addEventListener('click', function () {
+    var ig = $('ig').value.trim().replace(/^@/, '');
+    $('res').classList.remove('on');
+    if (!solo($('m1').value)) { estado('Falta el precio.', true); $('m1').focus(); return; }
+    if ($('c').value.trim()) { estado(''); listo(link(), $('n').value || $('c').value); return; }
+    if (!ig) { estado('Falta el Instagram del cliente.', true); $('ig').focus(); return; }
+    if (!$('clave').value) { estado('Falta la clave.', true); $('clave').focus(); return; }
+    try { localStorage.setItem(LS, $('clave').value); } catch (e) {}
+    var b = this; b.disabled = true;
+    estado('<span class="spin"></span>Leyendo @' + ig.replace(/[<>&]/g, '') + ' y eligiendo fotos… puede tardar hasta 2 minutos.');
+    fetch('api/armar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ig: ig, clave: $('clave').value, datos: datos() }) })
+      .then(function (r) { return r.json().catch(function () { return { error: 'El servidor no respondió bien (' + r.status + ')' }; }); })
+      .then(function (j) {
+        b.disabled = false;
+        if (!j.ok) { estado(j.error || 'No se pudo armar.', true); return; }
+        estado('Listo: ' + j.fotos + ' fotos tomadas de la cuenta y guardadas en GitHub.');
+        listo(linkCorto(j.slug), $('n').value.trim() || j.nombre);
+      }, function () { b.disabled = false; estado('Sin conexión con el servidor. Probá de nuevo.', true); });
+  });
+
+  $('copiar').addEventListener('click', function () {
+    var b = this, u = $('ru').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () {
+      b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar link'; }, 1600);
+    }, function () { window.prompt('Copiá el link:', u); });
+  });
+  $('p1').addEventListener('change', precargar);
+  $('mo').addEventListener('change', precargar);
+  $('usaAlt').addEventListener('change', pintar);
+  precargar();
+})();
+</script>
+</body>
+</html>
