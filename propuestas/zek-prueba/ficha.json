@@ -1,0 +1,15 @@
+{
+  "base": "",
+  "datos": {
+    "n": "Prueba ZEK",
+    "mo": "ARS",
+    "f": "2026-12-03",
+    "planes": [
+      {
+        "id": "landing",
+        "m": 230000
+      }
+    ],
+    "ig": "zek.prueba"
+  }
+}
