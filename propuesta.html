@@ -234,7 +234,8 @@ img { display: block; max-width: 100%; }
 
 /* ---------- cierre ---------- */
 .end { min-height: 92svh; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(96px, 14vw, 180px) 0 32px; }
-.end h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.05em; line-height: .9; font-size: clamp(40px, 12.5vw, 200px); }
+.end .wrap { width: 100%; }
+.end h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.05em; line-height: .9; font-size: clamp(40px, 11vw, 176px); }
 .end h2 span { color: var(--g3); }
 .end .row2 { margin-top: clamp(40px, 6vw, 64px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; }
 .btn { display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 30px; background: var(--w); color: var(--k); border-radius: 60px; font-weight: 600; font-size: 17px; text-decoration: none; transition: gap .3s var(--ease), background .3s; }
@@ -374,6 +375,89 @@ img { display: block; max-width: 100%; }
   .mbar { display: block; position: fixed; inset: auto 0 0 0; z-index: 25; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(0,0,0,.92); border-top: 1px solid var(--lk); }
   .mbar .btn { width: 100%; justify-content: center; min-height: 54px; }
 }
+/* ---------- lo que gana el negocio ---------- */
+.gana { margin-top: clamp(64px, 9vw, 120px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
+.gana > .mono { grid-column: 1 / -1; color: var(--g4); margin-bottom: 20px; }
+.gana > div { border-top: 1px solid var(--k); padding-top: 20px; }
+.gana b { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.03em; line-height: 1.1; }
+.gana p { color: var(--g4); margin-top: 10px; max-width: 34ch; }
+
+/* ---------- funcionalidades clave ---------- */
+.fts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
+.ft .viz { aspect-ratio: 4 / 3; border-radius: 14px; background: #0D0D0D; border: 1px solid var(--lk); overflow: hidden; display: grid; place-items: center; padding: 22px; margin-bottom: 22px; transition: border-color .6s var(--ease); }
+.ft:hover .viz { border-color: #3A3A3A; }
+.ft .mono { color: var(--g3); }
+.ft h3 { font-family: var(--display); font-weight: 600; font-size: clamp(21px, 2vw, 26px); letter-spacing: -.025em; line-height: 1.15; margin: 8px 0 10px; }
+.ft .bn { color: var(--w); max-width: 36ch; }
+.ft .dt { color: var(--g3); font-size: 14px; margin-top: 8px; max-width: 38ch; }
+.inclh { color: var(--g3); margin: clamp(56px, 7vw, 88px) 0 16px; }
+.viz s { display: block; height: 6px; border-radius: 3px; background: #2A2A2A; margin-top: 6px; text-decoration: none; }
+.viz img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.viz i { display: block; background: #1A1A1A; overflow: hidden; }
+.vz-g { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-radius: 8px; overflow: hidden; }
+.vz-g i { aspect-ratio: 1; transition: transform 1.2s var(--ease); }
+.ft:hover .vz-g i:nth-child(odd) { transform: scale(.94); }
+.vz-k { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.vz-k i { aspect-ratio: 3 / 4; border-radius: 6px; }
+.vz-k s.p { width: 50%; background: #5A5A5A; }
+.vz-c { width: 100%; max-width: 280px; display: flex; flex-direction: column; gap: 10px; }
+.vz-c .hd { display: flex; align-items: center; gap: 8px; font-size: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--lk); }
+.vz-c .hd i { width: 22px; height: 22px; border-radius: 50%; }
+.vz-c .bb { align-self: flex-end; max-width: 92%; background: #3797F0; color: #fff; border-radius: 16px 16px 4px 16px; padding: 9px 12px; font-size: 11.5px; line-height: 1.4; }
+.vz-c .bb.wa { background: #D9FDD3; color: #111; border-radius: 10px 10px 2px 10px; }
+.vz-c .bb.wa s { background: rgba(0,0,0,.15); }
+.vz-c .bb span { display: block; }
+.vz-c .send { align-self: stretch; text-align: center; font-size: 12px; font-weight: 600; background: var(--w); color: var(--k); border-radius: 30px; padding: 8px; }
+.vz-s { width: 100%; max-width: 300px; }
+.vz-s .q { font-size: 12px; border: 1px solid #3A3A3A; border-radius: 30px; padding: 8px 14px; margin-bottom: 14px; }
+.vz-s .q::before { content: '⌕ '; color: var(--g3); }
+.vz-s .r { padding: 10px 0; border-top: 1px solid var(--lk); opacity: .4; }
+.vz-s .r.on { opacity: 1; }
+.vz-s small { display: block; font: 400 10px var(--mono); color: var(--g3); }
+.vz-s b { display: block; font-size: 14px; color: #8AB4F8; margin: 3px 0 2px; }
+.vz-p { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 60%; }
+.vz-p .ok { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--w); display: grid; place-items: center; }
+.vz-p .ok svg { width: 22px; }
+.vz-p b { font-family: var(--display); font-size: 16px; }
+.vz-p s { width: 100%; }
+.vz-a { width: 100%; max-width: 300px; }
+.vz-a > div { display: grid; grid-template-columns: 34px 1fr 30px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--lk); }
+.vz-a i { width: 34px; height: 34px; border-radius: 6px; }
+.vz-a s { margin: 0; }
+.vz-a em { width: 30px; height: 17px; border-radius: 20px; background: #2A2A2A; position: relative; }
+.vz-a em::after { content: ''; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #666; transition: transform .6s var(--ease); }
+.vz-a em.on { background: var(--w); }
+.vz-a em.on::after { background: var(--k); transform: translateX(13px); }
+
+/* ---------- precio ---------- */
+.price { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.price .num { justify-self: end; }
+.pay { margin-top: clamp(32px, 4vw, 48px); display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 4vw, 56px); }
+.pbar { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 20px; }
+.pbar i { height: 10px; border-radius: 10px; border: 1px solid var(--k); position: relative; overflow: hidden; }
+.pbar i::after { content: ''; position: absolute; inset: 0; background: var(--k); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s var(--ease) .3s; }
+.pay.in .pbar i:first-child::after { transform: scaleX(1); }
+.half .mono { color: var(--g4); }
+.half b { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -.04em; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.half p { color: var(--g4); max-width: 36ch; }
+.incp { margin-top: clamp(48px, 6vw, 72px); padding-top: 24px; border-top: 1px solid var(--lw); }
+.incp .mono { color: var(--g4); }
+.incp ul { list-style: none; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.incp li { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.incp li svg { width: 12px; height: 12px; flex: none; }
+.conds { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid var(--lw); }
+.conds b { display: block; font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: -.02em; margin-top: 8px; }
+.conds p { color: var(--g4); margin-top: 6px; font-size: 14px; }
+
+/* ---------- cierre ---------- */
+.btn.wa { background: var(--wa); color: var(--k); }
+.btn .wai { width: 1.15em; height: 1.15em; }
+.end .row2 > div { display: flex; flex-direction: column; gap: 12px; }
+.end .lnk { align-self: flex-start; color: var(--w); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.end .lnk svg { width: 16px; height: 16px; transition: transform .4s var(--ease); }
+.end .lnk:hover svg { transform: translateX(3px); }
+.mbar .mp { display: none; }
+
 /* ---------- vista «Avancemos» ---------- */
 #prop[hidden], #avz[hidden] { display: none; }
 body.av .nav .idx, body.av .nav a.go { display: none; }
@@ -416,6 +500,33 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
 
 /* celular: versión más corta */
 @media (max-width: 860px) {
+  .gana { grid-template-columns: 1fr; margin-top: 40px; }
+  .gana > div { padding: 16px 0 18px; }
+  .gana > .mono { margin-bottom: 4px; }
+  .gana p { margin-top: 6px; font-size: 15px; }
+  .fts { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-right: calc(var(--gut) * -1); padding-right: var(--gut); scrollbar-width: none; }
+  .fts::-webkit-scrollbar { display: none; }
+  .ft { flex: 0 0 82%; scroll-snap-align: start; }
+  .ft .viz { margin-bottom: 14px; padding: 16px; }
+  .ft .dt { display: none; }
+  .inclh { margin: 36px 0 4px; }
+  .incl p { display: block; font-size: 14px; margin-top: 2px; }
+  .price { grid-template-columns: 1fr; }
+  .price .num { justify-self: start; order: -1; }
+  .pay { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .half b { font-size: 24px; }
+  .half p { font-size: 13px; }
+  .incp { margin-top: 32px; padding-top: 16px; }
+  .incp ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .incp li { font-size: 13px; align-items: flex-start; }
+  .incp li svg { margin-top: 4px; }
+  .conds { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .end .row2 { flex-direction: column; align-items: stretch; gap: 20px; }
+  .mbar { display: flex; align-items: center; gap: 14px; }
+  .mbar .mp { display: block; flex: none; }
+  .mbar .mp .mono { display: block; color: var(--g3); font-size: 10px; }
+  .mbar .mp b { font-family: var(--display); font-size: 18px; letter-spacing: -.02em; }
+  .mbar .btn { flex: 1; }
   .mani, .demo, .inc, .zek, .proc, .inv, .ya { padding: 56px 0; }
   .end { padding: 64px 0 24px; }
   .sechd { margin-bottom: 28px; gap: 12px; }
@@ -429,7 +540,6 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
   .steps li { padding: 12px 0; }
   .steps li .bar { margin-top: 8px; }
   .incl .it { padding: 14px 0; gap: 12px; }
-  .incl p { display: none; }
   .incl h3 { font-size: 17px; }
   .cols { margin-top: 28px; }
   .cols > div, .cols > div + div { padding: 14px 0; }
@@ -450,7 +560,7 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
   .iggrid figcaption { display: none; }
   .ya2 .fl svg { width: 32px; height: 32px; }
   .brw .nota2 { display: none; }
-  .end h2 { font-size: clamp(40px, 16vw, 72px); }
+  .end h2 { font-size: 12vw; }
   .foot2 { margin-top: 48px; }
 }
 .err { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
@@ -492,25 +602,37 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
   /* en: planes que lo incluyen (sin «en» = todos). solo: aparece como extra si es el plan alternativo */
   var TIENDA = ['carrito', 'pasarela'];
   var ITEMS = [
-    { id: 'diseno',   g: 'Diseño',    t: 'Diseño a medida, desde cero', d: 'Nada de plantillas: la web se diseña para tu marca, tu trabajo y tu cliente.' },
-    { id: 'resp',     g: 'Diseño',    t: 'Pensada primero para el celular', d: 'Se ve y funciona bien en celulares, tablets y computadoras.' },
-    { id: 'galeria',  g: 'Contenido', t: 'Galería de trabajos por estilo', d: 'Tus mejores trabajos ordenados para que quien llega entienda en segundos qué hacés.', en: ['landing'] },
-    { id: 'turno',    g: 'Contacto',  t: 'Pedido de turno directo', d: 'Un botón en cada sección que abre la conversación con vos, con el mensaje ya empezado.', en: ['landing'] },
-    { id: 'catalogo', g: 'Tienda',    t: 'Catálogo completo de productos', d: 'Cada producto con sus fotos, su precio y su propia página.', en: TIENDA },
-    { id: 'carrito',  g: 'Tienda',    t: 'Carrito con pedido por WhatsApp', d: 'El cliente arma el pedido y la web te lo manda a WhatsApp en un mensaje ya escrito.', en: TIENDA },
-    { id: 'pasarela', g: 'Tienda',    t: 'Pasarela de pagos', d: 'Tus clientes pagan directamente en la tienda y la venta te llega cobrada.', en: ['pasarela'], solo: 'pasarela' },
-    { id: 'panel',    g: 'Gestión',   t: 'Panel de administración', d: 'Cambiás productos, precios y descripciones vos mismo, sin depender de nadie.', en: TIENDA },
-    { id: 'dominio',  g: 'Presencia', t: 'Dominio propio el primer año', d: 'Tu dirección .com o .com.ar incluida sin costo el primer año.' },
-    { id: 'seo',      g: 'Presencia', t: 'SEO avanzado', d: 'La web preparada para que Google la encuentre y la muestre bien.' },
-    { id: 'wa',       g: 'Presencia', t: 'Botón directo a WhatsApp', d: 'Contacto inmediato desde cualquier sección del sitio.', en: TIENDA },
-    { id: 'info',     g: 'Presencia', t: 'Información del negocio', d: 'Horarios, ubicación, contacto, galería y acceso a tus redes.' },
-    { id: 'soporte',  g: 'Después',   t: '30 días de soporte', d: 'Ayuda con cambios y consultas una vez publicada la web.' }
+    { id: 'diseno', b: 'Tu web no se parece a ninguna otra y se ve a la altura de lo que hacés.',   g: 'Diseño',    t: 'Diseño a medida, desde cero', d: 'Nada de plantillas: la web se diseña para tu marca, tu trabajo y tu cliente.' },
+    { id: 'resp', b: 'Casi todos van a entrar desde el celular: ahí tiene que verse impecable.',     g: 'Diseño',    t: 'Pensada primero para el celular', d: 'Se ve y funciona bien en celulares, tablets y computadoras.' },
+    { id: 'galeria', b: 'Quien llega entiende en segundos qué hacés y en qué estilo.',  g: 'Contenido', t: 'Galería de trabajos por estilo', d: 'Tus mejores trabajos ordenados para que quien llega entienda en segundos qué hacés.', en: ['landing'] },
+    { id: 'turno', b: 'Te escriben sabiendo qué quieren: menos preguntas, más turnos cerrados.',    g: 'Contacto',  t: 'Pedido de turno directo', d: 'Un botón en cada sección que abre la conversación con vos, con el mensaje ya empezado.', en: ['landing'] },
+    { id: 'catalogo', b: 'El cliente ve precio, fotos y detalles sin tener que preguntarte.', g: 'Tienda',    t: 'Catálogo completo de productos', d: 'Cada producto con sus fotos, su precio y su propia página.', en: TIENDA },
+    { id: 'carrito', b: 'Te llega el pedido completo, listo para confirmar.',  g: 'Tienda',    t: 'Carrito con pedido por WhatsApp', d: 'El cliente arma el pedido y la web te lo manda a WhatsApp en un mensaje ya escrito.', en: TIENDA },
+    { id: 'pasarela', b: 'Cobrás en el momento, sin perseguir transferencias.', g: 'Tienda',    t: 'Pasarela de pagos', d: 'Tus clientes pagan directamente en la tienda y la venta te llega cobrada.', en: ['pasarela'], solo: 'pasarela' },
+    { id: 'panel', b: 'Cambiás precios y productos cuando quieras, sin depender de nadie.',    g: 'Gestión',   t: 'Panel de administración', d: 'Cambiás productos, precios y descripciones vos mismo, sin depender de nadie.', en: TIENDA },
+    { id: 'dominio', b: 'Un link propio y fácil de recordar para tu bio, tus tarjetas y tus anuncios.',  g: 'Presencia', t: 'Dominio propio el primer año', d: 'Tu dirección .com o .com.ar incluida sin costo el primer año.' },
+    { id: 'seo', b: 'Te encuentra quien busca en Google lo que vos hacés.',      g: 'Presencia', t: 'SEO avanzado', d: 'La web preparada para que Google la encuentre y la muestre bien.' },
+    { id: 'wa', b: 'Un toque y te escriben, desde cualquier parte de la web.',       g: 'Presencia', t: 'Botón directo a WhatsApp', d: 'Contacto inmediato desde cualquier sección del sitio.', en: TIENDA },
+    { id: 'info', b: 'Lo que te preguntan siempre, a la vista en un solo lugar.',     g: 'Presencia', t: 'Información del negocio', d: 'Horarios, ubicación, contacto, galería y acceso a tus redes.' },
+    { id: 'soporte', b: 'Si algo hay que ajustar después de publicar, lo resolvemos.',  g: 'Después',   t: '30 días de soporte', d: 'Ayuda con cambios y consultas una vez publicada la web.' }
   ];
 
   var PLANES = {
-    carrito:  { nombre: 'Tienda con carrito', corto: 'Con carrito', bajada: 'Los pedidos te llegan armados por WhatsApp y el cobro lo coordinás vos.' },
-    pasarela: { nombre: 'Tienda con pasarela de pagos', corto: 'Con pasarela', bajada: 'Tus clientes pagan en la tienda y la venta te llega cobrada.' },
+    carrito:  { nombre: 'Tienda con carrito', corto: 'Con carrito', bajada: 'Los pedidos te llegan armados por WhatsApp y el cobro lo coordinás vos.',
+      top: ['catalogo', 'carrito', 'panel'],
+      gana: [['Vendés a toda hora', 'Tu catálogo queda abierto día y noche: el cliente elige solo, aunque no estés para contestar.'],
+             ['Menos ida y vuelta', 'Cada producto con foto y precio. Se terminan los «¿precio?» por mensaje.'],
+             ['Pedidos listos', 'El pedido te llega completo por WhatsApp, listo para confirmar y cobrar.']] },
+    pasarela: { nombre: 'Tienda con pasarela de pagos', corto: 'Con pasarela', bajada: 'Tus clientes pagan en la tienda y la venta te llega cobrada.',
+      top: ['catalogo', 'pasarela', 'panel'],
+      gana: [['Vendés a toda hora', 'Tu tienda queda abierta día y noche: el cliente elige y paga solo, aunque no estés.'],
+             ['Menos ida y vuelta', 'Cada producto con foto y precio. Se terminan los «¿precio?» por mensaje.'],
+             ['Ventas cobradas', 'El cliente paga en la web y a vos te llega la venta ya cobrada.']] },
     landing:  { nombre: 'Landing page', corto: 'Landing', bajada: 'Una página propia con tus trabajos, tu estilo y un camino directo para pedir turno.',
+      top: ['galeria', 'turno', 'seo'],
+      gana: [['Te encuentran', 'Una dirección propia que aparece en Google y que podés poner en tu bio, tus tarjetas y tus historias.'],
+             ['Te entienden', 'Tu trabajo ordenado: quien llega ve en segundos qué hacés y en qué estilo.'],
+             ['Te escriben', 'Un botón directo para pedir turno, con el mensaje ya empezado. Menos «info?», más consultas concretas.']],
       demoH: 'Así llegan los turnos a {n}.', demoIntro: 'Del primer vistazo al mensaje, en tres pasos. Quien te encuentra ve tu trabajo ordenado y te escribe sabiendo qué quiere.',
       incH: 'Una página propia, lista para recibir consultas.', proc: 'Con tus fotos, tus trabajos y tu estilo. Vas viendo el avance.',
       idea: 'Vamos a darle a {n} una página propia, hecha desde cero: tu trabajo ordenado, tu estilo claro y un camino directo para que te pidan turno.' }
@@ -536,6 +658,7 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
   function num(n) { return Number(n || 0).toLocaleString('es-AR'); }
   function fechaLarga(d) { return d.getDate() + ' de ' + MESES[d.getMonth()]; }
   function fechaCorta(d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); }
+  var ICONO_WA = '<svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
   var FLECHA = '<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg>';
 
   function leer() {
@@ -591,7 +714,7 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
     /* barra */
     h += '<header class="nav"><div class="wrap"><img src="assets/zek-logo-white-2026.png" alt="ZEK Webs">' +
       '<nav class="idx" aria-label="Secciones">' +
-      [['idea', 'La idea'], ['demo', 'Cómo funciona'], ['inc', 'Qué incluye'], ['proc', 'Cómo seguimos'], ['inv', 'Precio']].map(function (s) { return '<a href="#' + s[0] + '" data-ir="' + s[0] + '">' + s[1] + '</a>'; }).join('') +
+      [['idea', 'La idea'], ['demo', 'Cómo funciona'], ['inc', 'Qué incluye'], ['inv', 'Precio'], ['proc', 'Cómo seguimos']].map(function (s) { return '<a href="#' + s[0] + '" data-ir="' + s[0] + '">' + s[1] + '</a>'; }).join('') +
       '</nav><a class="go" href="#avanzar" data-av>Avancemos</a></div></header><div id="prop">';
 
     /* portada */
@@ -605,8 +728,11 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
       '<div><span class="k mono">forma de pago</span><a class="v" href="#inv" data-ir="inv">50% al empezar, 50% al entregar ' + FLECHA + '</a></div></div></div></section>';
 
     /* manifiesto */
-    h += '<section class="mani light" id="idea"><div class="wrap"><p class="mono">la idea</p><p class="big" id="mani">' +
-      esc(manifiesto).split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ') + '</p></div></section>';
+    h += '<section class="mani light" id="idea"><div class="wrap"><p class="mono">la idea, para ' + esc(nombre.toLowerCase()) + '</p><p class="big" id="mani">' +
+      esc(manifiesto).split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ') + '</p>' +
+      (plan.gana ? '<div class="gana"><p class="mono rv">lo que gana tu negocio</p>' + plan.gana.map(function (g) {
+        return '<div class="rv"><b>' + esc(g[0]) + '</b><p>' + esc(g[1]) + '</p></div>';
+      }).join('') + '</div>' : '') + '</div></section>';
 
     /* la web ya armada (solo si la ficha del cliente tiene demo) */
     if (C && C.demo) {
@@ -692,12 +818,38 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
 
     /* qué incluye */
     var TILDE = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.3l2.6 2.6L10 3.5" stroke="currentColor" stroke-width="1.5"/></svg>';
-    h += '<section class="inc dark" id="inc"><div class="wrap"><div class="sechd rv"><p class="mono">todo lo que incluye</p><h2>' + esc(plan.incH || 'Una tienda completa, lista para vender.') + '</h2></div><div class="incl">' +
-      ITEMS.map(function (it) {
+    var enPlan = ITEMS.filter(function (it) { return incluye(it, p.id) || (it.solo && alt && alt.id === it.solo); });
+    var top = enPlan.filter(function (it) { return plan.top.indexOf(it.id) !== -1; });
+    var resto = enPlan.filter(function (it) { return plan.top.indexOf(it.id) === -1; });
+    h += '<section class="inc dark" id="inc"><div class="wrap"><div class="sechd rv"><p class="mono">qué vamos a construir</p><h2>' + esc(plan.incH || 'Una tienda completa, lista para vender.') + '</h2></div>' +
+      '<div class="fts">' + top.map(function (it) {
+        return '<article class="ft rv"><div class="viz" aria-hidden="true">' + viz(it.id) + '</div><span class="mono">' + esc(it.g.toLowerCase()) + '</span>' +
+          '<h3>' + esc(it.t) + '</h3><p class="bn">' + esc(it.b) + '</p><p class="dt">' + esc(it.d) + '</p></article>';
+      }).join('') + '</div>' +
+      '<p class="mono rv inclh">y además</p><div class="incl">' + resto.map(function (it) {
         var extra = !incluye(it, p.id);
-        if (extra && !(it.solo && alt && alt.id === it.solo)) return '';
-        return '<div class="it rv' + (extra ? ' extra' : '') + '"><i class="ck">' + TILDE + '</i><div><h3>' + esc(it.t) + '</h3><p>' + esc(it.d) + '</p></div></div>';
+        return '<div class="it rv' + (extra ? ' extra' : '') + '"><i class="ck">' + TILDE + '</i><div><h3>' + esc(it.t) + '</h3><p>' + esc(it.b) + '</p></div></div>';
       }).join('') + '</div></div></section>';
+
+    /* ilustraciones de las funcionalidades clave, con las fotos del cliente cuando hay */
+    function viz(id) {
+      var fs = ((C && C.catalogo) || []).concat((C && C.demo && C.demo.fotos) || []).map(function (f) { return B + f.img; });
+      var ph = function (i) { return fs[i] ? '<img src="' + esc(fs[i]) + '" alt="" loading="lazy">' : ''; };
+      var rub = C && C.rubro ? C.rubro.split('·') : [];
+      var busca = rub.length ? (rub[0] + (rub.length > 1 ? ' ' + rub[rub.length - 1] : '')).trim().toLowerCase() : nombre.toLowerCase();
+      if (id === 'galeria') return '<div class="vz-g">' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<i>' + ph(i) + '</i>'; }).join('') + '</div>';
+      if (id === 'catalogo') return '<div class="vz-k">' + [0, 1, 2, 3].map(function (i) { return '<div><i>' + ph(i) + '</i><s></s><s class="p"></s></div>'; }).join('') + '</div>';
+      if (id === 'turno' || id === 'carrito') {
+        var lineas = id === 'turno' ? ((C && C.mensaje) || ['¡Hola! Vi tu web y quiero pedir un turno.']) : ['¡Hola! Quiero hacer este pedido:'];
+        return '<div class="vz-c"><div class="hd"><i>' + ph(0) + '</i><b>' + esc(nombre) + '</b></div><div class="bb' + (id === 'carrito' ? ' wa' : '') + '">' +
+          lineas.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + (id === 'carrito' ? '<s></s><s style="width:62%"></s>' : '') + '</div>' +
+          '<span class="send">' + (id === 'turno' ? 'Pedir turno' : 'Enviar pedido por WhatsApp') + '</span></div>';
+      }
+      if (id === 'seo') return '<div class="vz-s"><div class="q">' + esc(busca) + '</div><div class="r on"><small>tu dominio propio</small><b>' + esc(nombre) + '</b><s></s><s style="width:70%"></s></div><div class="r"><s style="width:40%"></s><s></s></div></div>';
+      if (id === 'pasarela') return '<div class="vz-p"><span class="ok"><svg viewBox="0 0 26 26" fill="none"><path d="M6 13.5l4.5 4.5L20 8" stroke="currentColor" stroke-width="2"/></svg></span><b>Pago aprobado</b><s></s><s style="width:50%"></s></div>';
+      if (id === 'panel') return '<div class="vz-a">' + [0, 1, 2].map(function (i) { return '<div><i>' + ph(i) + '</i><s></s><em class="' + (i === 1 ? '' : 'on') + '"></em></div>'; }).join('') + '</div>';
+      return '';
+    }
 
     /* ZEK */
     h += '<section class="zek light"><div class="wrap">' +
@@ -713,15 +865,6 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
       }).join('') +
       '<p class="more rv">Webs reales de clientes, con dominio propio y en línea hoy. Más trabajos en <a href="https://instagram.com/zek.webs" target="_blank" rel="noopener">@zek.webs</a>.</p></div>' +
       '</div></section>';
-
-    /* proceso */
-    h += '<section class="proc dark" id="proc"><div class="wrap"><div class="sechd rv"><p class="mono">cómo seguimos</p><h2>De este link a tu web publicada.</h2></div>' +
-      '<div class="tl" id="tl"><span class="fillln"></span>' +
-        '<div><span class="dot"></span><span class="mono">inicio</span><b>Confirmás</b><p>Abonás el 50% y arrancamos. Registramos tu dominio.</p></div>' +
-        '<div><span class="dot"></span><span class="mono">desarrollo</span><b>Diseñamos y construimos</b><p>' + esc(plan.proc || 'Con tus fotos, tus productos y tu marca. Vas viendo el avance.') + '</p></div>' +
-        '<div><span class="dot"></span><span class="mono">entrega</span><b>Se publica</b><p>Abonás el 50% restante y la web queda en línea con tu dominio.' + (d.pl ? ' Plazo: ' + esc(d.pl) + '.' : '') + '</p></div>' +
-        '<div><span class="dot"></span><span class="mono">después</span><b>30 días de soporte</b><p>' + (esLanding ? 'Ajustes y consultas después de publicada.' : 'Ajustes y consultas, y el panel para que la manejes vos.') + '</p></div>' +
-      '</div></div></section>';
 
     /* inversión */
     var filas = [
@@ -742,23 +885,39 @@ body.av .nav .idx, body.av .nav a.go { display: none; }
           return '<tr><td>' + f[0] + '</td><td class="' + (f[1] ? 'y' : 'n') + cs + '">' + (f[1] ? '<span class="sr" style="position:absolute;left:-9999px">sí</span>' : '—') + '</td><td class="' + (f[2] ? 'y' : 'n') + ps + '">' + (f[2] ? '<span style="position:absolute;left:-9999px">sí</span>' : '—') + '</td></tr>';
         }).join('') + '</tbody></table></div>';
     }
-    h += '<section class="inv light" id="inv"><div class="wrap"><div class="sechd rv"><p class="mono">inversión</p><h2>Un solo pago, en dos partes.</h2></div>' +
-      '<div class="price rv"><div class="num"><sup>' + sim + '</sup>' + num(p.m) + '</div>' +
-        '<div><p class="pl">' + esc(plan.nombre) + '</p><p>' + esc(plan.bajada) + '</p>' +
-        '<div class="split"><div><span class="mono">para empezar · 50%</span><b>' + sim + ' ' + num(mitad) + '</b></div><div><span class="mono">al entregar · 50%</span><b>' + sim + ' ' + num(Number(p.m) - mitad) + '</b></div></div></div></div>' +
-      '<div class="conds rv"><div><span class="mono">validez</span><p>Esta propuesta vale hasta el ' + fechaLarga(hasta) + '.</p></div>' +
-        '<div><span class="mono">dominio</span><p>Incluido el primer año. La renovación queda a cargo tuyo.</p></div>' +
-        '<div><span class="mono">plazo</span><p>' + (d.pl ? esc(d.pl) + '.' : 'Lo definimos juntos al confirmar, según el material que tengas listo.') + '</p></div></div>' +
+    h += '<section class="inv light" id="inv"><div class="wrap"><div class="sechd rv"><p class="mono">inversión</p><h2>Todo esto, en un único pago dividido en dos.</h2></div>' +
+      '<div class="price rv"><div><p class="pl">' + esc(plan.nombre) + '</p><p>' + esc(plan.bajada) + '</p></div>' +
+        '<div class="num"><sup>' + sim + '</sup>' + num(p.m) + '</div></div>' +
+      '<div class="pay rv"><div class="pbar"><i></i><i></i></div>' +
+        '<div class="half"><span class="mono">50% al comenzar</span><b>' + sim + ' ' + num(mitad) + '</b><p>Reservás tu lugar y arrancamos con el diseño.</p></div>' +
+        '<div class="half"><span class="mono">50% al entregar</span><b>' + sim + ' ' + num(Number(p.m) - mitad) + '</b><p>Cuando la web está lista, la revisás con nosotros y se publica.</p></div></div>' +
+      '<div class="incp rv"><span class="mono">el precio incluye</span><ul>' + enPlan.map(function (it) { return '<li>' + TILDE + esc(it.t) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="conds rv">' +
+        '<div><span class="mono">soporte</span><b>30 días</b><p>Ajustes y consultas una vez publicada la web.</p></div>' +
+        '<div><span class="mono">plazo</span><b>' + (d.pl ? esc(d.pl) : 'A definir') + '</b><p>' + (d.pl ? 'Desde el pago del anticipo y con tu material listo.' : 'Lo cerramos juntos al confirmar, según el material que tengas.') + '</p></div>' +
+        '<div><span class="mono">dominio</span><b>1.er año incluido</b><p>Después, la renovación anual queda a tu cargo.</p></div>' +
+        '<div><span class="mono">validez</span><b>Hasta el ' + fechaLarga(hasta) + '</b><p>Pasada esa fecha, revisamos el precio.</p></div></div>' +
       tabla +
       (d.nt ? '<div class="nota rv"><span class="mono">una nota para vos</span>' + esc(d.nt) + '</div>' : '') +
       '</div></section>';
 
+    /* proceso */
+    h += '<section class="proc dark" id="proc"><div class="wrap"><div class="sechd rv"><p class="mono">cómo seguimos</p><h2>De este link a tu web publicada.</h2></div>' +
+      '<div class="tl" id="tl"><span class="fillln"></span>' +
+        '<div><span class="dot"></span><span class="mono">inicio</span><b>Confirmás</b><p>Abonás el 50% y arrancamos. Registramos tu dominio.</p></div>' +
+        '<div><span class="dot"></span><span class="mono">desarrollo</span><b>Diseñamos y construimos</b><p>' + esc(plan.proc || 'Con tus fotos, tus productos y tu marca. Vas viendo el avance.') + '</p></div>' +
+        '<div><span class="dot"></span><span class="mono">entrega</span><b>Se publica</b><p>Abonás el 50% restante y la web queda en línea con tu dominio.' + (d.pl ? ' Plazo: ' + esc(d.pl) + '.' : '') + '</p></div>' +
+        '<div><span class="dot"></span><span class="mono">después</span><b>30 días de soporte</b><p>' + (esLanding ? 'Ajustes y consultas después de publicada.' : 'Ajustes y consultas, y el panel para que la manejes vos.') + '</p></div>' +
+      '</div></div></section>';
+
     /* cierre */
     h += '<section class="end dark"><div class="wrap"><div><h2 class="rv">¿Arrancamos<span>?</span></h2>' +
-      '<div class="row2 rv"><a class="btn xl" href="#avanzar" data-av>Avancemos ' + FLECHA + '</a><p>Elegís cómo seguir: pagar el anticipo y arrancar, o escribirnos antes.</p></div></div>' +
+      '<div class="row2 rv"><a class="btn xl wa" href="' + esc(wa) + '">' + ICONO_WA + 'Avanzar por WhatsApp</a>' +
+        '<div><p>Te responde la persona que va a hacer tu web. Propuesta válida hasta el ' + fechaLarga(hasta) + '.</p>' +
+        '<a class="lnk" href="#avanzar" data-av>¿Ya decidiste? Ver datos para pagar el anticipo ' + FLECHA + '</a></div></div></div>' +
       '<div class="foot2 mono"><span>zek webs · ' + new Date().getFullYear() + '</span><nav><a href="https://zekwebs.site" target="_blank" rel="noopener">zekwebs.site</a><a href="https://instagram.com/zek.webs" target="_blank" rel="noopener">@zek.webs</a><a href="https://wa.me/' + WA + '">+54 9 221 671-5279</a></nav></div></div></section>';
 
-    h += '<div class="mbar"><a class="btn" href="#avanzar" data-av>Avancemos ' + FLECHA + '</a></div></div>';
+    h += '<div class="mbar"><div class="mp"><span class="mono">' + esc(plan.corto.toLowerCase()) + '</span><b>' + sim + ' ' + num(p.m) + '</b></div><a class="btn" href="#avanzar" data-av>Avancemos ' + FLECHA + '</a></div></div>';
 
     /* vista «Avancemos»: pagar y arrancar, o escribir antes */
     var waDudas = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola! Vi la propuesta para ' + nombre + ' y tengo unas dudas antes de arrancar.');
